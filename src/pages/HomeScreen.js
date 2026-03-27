@@ -6,15 +6,15 @@ import {
   ScrollView,
   useWindowDimensions,
 } from "react-native";
-import AssociationDetails from "../components/AssociationDetails";
+import ReviewApprovedLoanProtection from "../components/ReviewApprovedLoanProtection";
 
 export default function HomeScreen() {
   const { width } = useWindowDimensions();
-  const isMobile = width < 768;
+  const isMobile = width < 900;
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor="#F3F4FA" />
+      <StatusBar barStyle="dark-content" backgroundColor="#F8F6FB" />
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
@@ -22,7 +22,7 @@ export default function HomeScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <AssociationDetails />
+        <ReviewApprovedLoanProtection />
       </ScrollView>
     </SafeAreaView>
   );
@@ -31,17 +31,17 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#F3F4FA",
+    backgroundColor: "#F8F6FB",
   },
 
   scrollContent: {
     flexGrow: 1,
-    paddingVertical: 28,
-    paddingHorizontal: 20,
+    paddingVertical: 24,
+    paddingHorizontal: 22,
   },
 
   scrollContentMobile: {
-    paddingVertical: 18,
+    paddingVertical: 16,
     paddingHorizontal: 12,
   },
 });
