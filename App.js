@@ -21,6 +21,8 @@ import { StatusBar as ExpoStatusBar } from "expo-status-bar";
 import "./src/global.css";
 
 import HomeScreen from "./src/pages/HomeScreen";
+import AssociationIdentityScreen from "./src/pages/AssociationIdentityScreen";
+
 
 
 export const AppContext = createContext();
@@ -186,15 +188,18 @@ export default function App() {
   return (
     <AppContext.Provider value={{}}>
       <View style={styles.container}>
-        <NavigationContainer>
-         <Stack.Navigator
-  initialRouteName="HomeScreen"
-  screenOptions={{ headerShown: false }}
->
-  <Stack.Screen name="HomeScreen" component={HomeScreen} />
-
-</Stack.Navigator>
-        </NavigationContainer>
+       <NavigationContainer>
+  <Stack.Navigator
+    initialRouteName="HomeScreen"
+    screenOptions={{ headerShown: false }}
+  >
+    <Stack.Screen name="HomeScreen" component={HomeScreen} />
+    <Stack.Screen
+      name="AssociationIdentityScreen"
+      component={AssociationIdentityScreen}
+    />
+  </Stack.Navigator>
+</NavigationContainer>
 
         {Platform.OS === "web" && (
           <InstallPrompt
